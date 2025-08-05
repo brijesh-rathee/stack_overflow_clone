@@ -211,21 +211,33 @@
                     </form>
                 </div>
 
+<!--                <div class="filters">-->
+<!--                    <a th:href="@{/tags(sort='popular', tagKeyword=${tagKeyword})}"-->
+<!--                       th:if="${sort == null or sort.equals('popular')}"-->
+<!--                       class="filter-btn active-filter">Popular</a>-->
+<!--                    <a th:href="@{/tags(sort='popular', tagKeyword=${tagKeyword})}"-->
+<!--                       th:unless="${sort == null or sort.equals('popular')}"-->
+<!--                       class="filter-btn">Popular</a>-->
+
+<!--                    <a th:href="@{/tags(sort='alphabetical', tagKeyword=${tagKeyword})}"-->
+<!--                       th:if="${sort != null and sort.equals('alphabetical')}"-->
+<!--                       class="filter-btn active-filter">Alphabetical</a>-->
+<!--                    <a th:href="@{/tags(sort='alphabetical', tagKeyword=${tagKeyword})}"-->
+<!--                       th:unless="${sort != null and sort.equals('alphabetical')}"-->
+<!--                       class="filter-btn">Alphabetical</a>-->
+<!--                </div>-->
+
                 <div class="filters">
                     <a th:href="@{/tags(sort='popular', tagKeyword=${tagKeyword})}"
-                       th:if="${sort == null or sort.equals('popular')}"
-                       class="filter-btn active-filter">Popular</a>
-                    <a th:href="@{/tags(sort='popular', tagKeyword=${tagKeyword})}"
-                       th:unless="${sort == null or sort.equals('popular')}"
-                       class="filter-btn">Popular</a>
+                       th:classappend="${sort == null or sort.equals('popular')} ? 'active-filter'" class="filter-btn" style="margin-right: 15px;">Popular</a>
 
                     <a th:href="@{/tags(sort='alphabetical', tagKeyword=${tagKeyword})}"
-                       th:if="${sort != null and sort.equals('alphabetical')}"
-                       class="filter-btn active-filter">Alphabetical</a>
-                    <a th:href="@{/tags(sort='alphabetical', tagKeyword=${tagKeyword})}"
-                       th:unless="${sort != null and sort.equals('alphabetical')}"
-                       class="filter-btn">Alphabetical</a>
+                       th:classappend="${sort != null and sort.equals('alphabetical')} ? 'active-filter'" class="filter-btn" style="margin-right: 15px;">Alphabetical</a>
+
+                    <a th:href="@{/tags(sort='newest', tagKeyword=${tagKeyword})}"
+                       th:classappend="${sort != null and sort.equals('newest')} ?'active-filter'" class="filter-btn">Newest</a>
                 </div>
+
             </div>
             <div class="tags-grid">
                 <div class="tag-box" th:each="tag : ${tags}">

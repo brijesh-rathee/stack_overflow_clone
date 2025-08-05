@@ -44,4 +44,17 @@ public interface TagRepository extends JpaRepository<Tag, Long> {
     Page<Tag> findAllOrderByPopularity(Pageable pageable);
 
     Page<Tag> findAllByOrderByNameAsc(Pageable pageable);
+
+    @Query("""
+        SELECT t FROM Tag t
+        WHERE LOWER(t.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        ORDER BY t.id DESC
+    """)
+    Page<Tag> searchByKeywordOrderByTagId(@Param("keyword") String keyword, Pageable pageable);
+
+    @Query("""
+        SELECT t FROM Tag t
+        ORDER BY t.id DESC
+    """)
+    Page<Tag> findAllOrderByTagId(Pageable pageable);
 }

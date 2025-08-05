@@ -200,6 +200,10 @@
                      th:classappend="${sortField == 'createdAt'} ? 'filter-btn active-filter' : 'filter-btn'">
                       Newest
                   </a>
+                  <a th:href="@{/users(query=${query}, sortField='votes', sortDir=${sortField == 'votes' and sortDir == 'asc' ? 'desc' : 'asc'})}"
+                     th:classappend="${sortField == 'votes'} ? 'filter-btn active-filter' : 'filter-btn'">
+                      Voters
+                  </a>
               </div>
           </div>
 
@@ -222,23 +226,43 @@
               </div>
 
 
+<!--              <div class="user-card-item">-->
+<!--              <div class="user-info">-->
+<!--                <strong th:text="${user.username}">Username</strong>-->
+<!--                <div class="location" th:if="${user.location}"-->
+<!--                     th:text="${user.location}">Location</div>-->
+<!--              </div>-->
+
+<!--              <div class="reputation"-->
+<!--                   th:text="'Reputation: ' + ${user.reputation}">Reputation: 123</div>-->
+
+<!--                <div class="tags">-->
+<!--                    <span th:if="${user.followedTags.size() == 0}">No followed tags</span>-->
+<!--                    <span th:each="tag, iter : ${user.followedTags}"-->
+<!--                          th:if="${iter.index < 3}"-->
+<!--                          th:text="${tag.name}">tag-->
+<!--                    </span>-->
+<!--                </div>-->
               <div class="user-card-item">
-              <div class="user-info">
-                <strong th:text="${user.username}">Username</strong>
-                <div class="location" th:if="${user.location}"
-                     th:text="${user.location}">Location</div>
-              </div>
+                  <div class="user-info">
+                      <strong th:text="${user.username}">Username</strong>
+                      <div class="location" th:if="${user.location}"
+                           th:text="${user.location}">Location</div>
+                  </div>
 
-              <div class="reputation"
-                   th:text="'Reputation: ' + ${user.reputation}">Reputation: 123</div>
+                  <div class="reputation"
+                       th:text="'Reputation: ' + ${user.reputation}">Reputation: 123</div>
 
-                <div class="tags">
-                    <span th:if="${user.followedTags.size() == 0}">No followed tags</span>
-                    <span th:each="tag, iter : ${user.followedTags}"
-                          th:if="${iter.index < 3}"
-                          th:text="${tag.name}">tag
-                    </span>
-                </div>
+                  <div class="votes-count"
+                       th:text="'Votes: ' + ${user.votes.size()}">Votes: 0</div>
+
+                  <div class="tags">
+                      <span th:if="${user.followedTags.size() == 0}">No followed tags</span>
+                      <span th:each="tag, iter : ${user.followedTags}"
+                            th:if="${iter.index < 3}"
+                            th:text="${tag.name}">tag
+            </span>
+                  </div>
 
             </div>
           </a>

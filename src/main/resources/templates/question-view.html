@@ -279,6 +279,7 @@
         <div class="question-header">
             <div class="title" th:text="${question.title}">Question Title</div>
             <div class="meta">Asked by <strong th:text="${question.user.username}">User</strong></div>
+            <div th:text="${question.createdAt}">Date</div>
         </div>
 
         <div class="question-image" th:if="${question.url != null and !#strings.isEmpty(question.url)}">
@@ -348,8 +349,13 @@
         </div>
 
         <div class="answer">
+            <div th:if="${errorMessage}" id="errorMessageBox" class="alert alert-danger" style="color: red; font-weight: bold; position: relative; padding-right: 30px;">
+                <span style="position: absolute; top: 0; right: 10px; cursor: pointer; font-size: 18px;" onclick="document.getElementById('errorMessageBox').style.display='none'">&times;</span>
+                <p th:text="${errorMessage}"></p>
+            </div>
             <h2 th:text="'Answers (' + ${#lists.size(answers)} + ')'">Answers</h2>
             <div th:each="answer : ${answers}" th:classappend="${question.acceptedAnswer != null and question.acceptedAnswer.id == answer.id} ? 'accepted-answer'" style="margin-bottom: 30px;">
+                <div th:text="${answer.createdAt}">Date</div>
                 <div class="post-box">
                     <div class="vote-box">
                         <form th:action="@{'/answers/' + ${answer.id} + '/upvote'}" method="post">

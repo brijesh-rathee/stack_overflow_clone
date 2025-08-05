@@ -110,6 +110,29 @@ public class TagServiceImpl implements TagService {
         return tagNames;
     }
 
+//    @Override
+//    public Page<Tag> getTagsFilteredAndSorted(String keyword, String sort, Pageable pageable) {
+//        if (sort == null || sort.isBlank()) {
+//            sort = "popular";
+//        }
+//
+//        boolean isSearch = keyword != null && !keyword.isBlank();
+//
+//        if (sort.equalsIgnoreCase("alphabetical")) {
+//            if (isSearch) {
+//                return tagRepository.searchByKeywordOrderByNameAsc(keyword, pageable);
+//            } else {
+//                return tagRepository.findAllByOrderByNameAsc(pageable);
+//            }
+//        } else {
+//            if (isSearch) {
+//                return tagRepository.searchByKeywordOrderByPopularity(keyword, pageable);
+//            } else {
+//                return tagRepository.findAllOrderByPopularity(pageable);
+//            }
+//        }
+//    }
+
     @Override
     public Page<Tag> getTagsFilteredAndSorted(String keyword, String sort, Pageable pageable) {
         if (sort == null || sort.isBlank()) {
@@ -123,6 +146,12 @@ public class TagServiceImpl implements TagService {
                 return tagRepository.searchByKeywordOrderByNameAsc(keyword, pageable);
             } else {
                 return tagRepository.findAllByOrderByNameAsc(pageable);
+            }
+        } else if (sort.equalsIgnoreCase("newest")) {
+            if (isSearch) {
+                return tagRepository.searchByKeywordOrderByTagId(keyword, pageable);
+            } else {
+                return tagRepository.findAllOrderByTagId(pageable);
             }
         } else {
             if (isSearch) {
